@@ -30,3 +30,11 @@ def get_connection():
 #         ...
 #
 #     return wrapper
+
+def with_connection(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        with get_connection() as conn:
+            return func(conn, conn.cursor(), *args)
+    return wrapper
+

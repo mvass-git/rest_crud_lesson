@@ -1,7 +1,7 @@
 from flask import Flask, redirect, render_template, request, url_for
 
 from database.init_db import init_db
-from database.queries import get_all_products
+from database.queries import get_all_products, create_product, delete_product
 
 
 app = Flask(__name__)
@@ -12,6 +12,15 @@ def index():
     products = get_all_products()
     return render_template("index.html", products=products)
 
+@app.route("/create", methods=["POST"])
+def create():
+    create_product(request.form.get("name"), request.form.get("price"), request.form.get("quantity"))
+    return redirect(url_for("index"))
+
+@app.route("/products/<int:product_id>/delete", methods=["POST"])
+def delete(product_id):
+    delete_product(product_id) 
+    return redirect(url_for("index"))
 
 # TODO:
 # 1. Імпортувати функції для create, update, delete з database/queries.py

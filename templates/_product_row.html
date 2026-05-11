@@ -1,3 +1,27 @@
-{# TODO:
-   буде шаблон рядка таблиці
-#}
+<tr>
+   <!-- вкажіть маршрут, за яким надішлеться форма при оновленні -->
+   <form action="" method="post">
+      <td>
+         <input name="id" value="{{ product['id'] }}">
+      </td>
+      <td>
+         <input name="name" value="{{ product['name'] }}">
+      </td>
+      <td>
+         <input name="price" value="{{ product['price'] }}">
+      </td>
+      <td>
+         <input name="quantity" value="{{ product['quantity'] }}">
+      </td>
+      <td>
+         <button type="submit">update</button>
+      </td>
+      <td>
+         <button 
+            type="submit"
+            formaction="{{ url_for('delete', product_id=product['id']) }}">
+            delete
+         </button>
+      </td>
+   </form>
+</tr>

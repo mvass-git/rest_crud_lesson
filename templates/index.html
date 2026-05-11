@@ -12,7 +12,7 @@
       </p>
     </div>
 
-    <form class="product-form" action="#" method="post">
+    <form class="product-form" action="{{url_for('create')}}" method="post">
       <h2>Додати товар</h2>
 
       <label>
@@ -42,13 +42,29 @@
       </div>
       <p class="table-hint">Тут буде таблиця</p>
     </div>
-
+    <div>
+      <table>
+        <thead>
+          <th>
+            <td>id</td>
+            <td>name</td>
+            <td>price</td>
+            <td>quantity</td>
+          </th>
+        </thead>
+        <tbody>
+          {%for product in products%}
+            {%include "_product_row.html"%}
+          {%endfor%}
+        </tbody>
+      </table>
+    </div>
     <div class="task-box">
       <h3>TODO для шаблону</h3>
       <ol>
         <li>Оновити `action` у формі додавання товару.</li>
         <li>Створити HTML-таблицю з тегами `table`, `thead`, `tbody`, `tr`, `th`, `td`.</li>
-        <li>Вивести товари через цикл `{% for product in products %}`.</li>
+        <li>Вивести товари через цикл `for product in products `.</li>
         <li>Додати форму для редагування товару в рядку таблиці.</li>
         <li>Додати форму для видалення товару.</li>
         <li>підключити частковий шаблон `_product_row.html`.</li>
